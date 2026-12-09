@@ -1,0 +1,103 @@
+/* ===== PDF viewer: floating tool ball (optional) + hidden bottom bar. Flat look, no shadows. ===== */
+#pdfViewerModal #pdfBall,#pdfViewerModal .pb-tool,#pdfViewerModal #pdfBallScrim,#pdfViewerModal #pdfBallPal{display:none}
+#pdfViewerModal.pdf-has-ball:not(.pdf-focus) #pdfBall{display:grid}
+#pdfViewerModal.pdf-has-ball:not(.pdf-focus) .pb-tool{display:grid}
+#pdfViewerModal.pdf-has-ball:not(.pdf-focus) #pdfBallScrim{display:block}
+#pdfViewerModal.pdf-nobar .pdf-bottom{display:none !important}
+
+#pdfViewerModal #pdfBall{padding:0;position:absolute;z-index:26;left:0;top:0;width:54px;height:54px;border-radius:50%;place-content:center;font-size:24px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;
+  background:var(--pv-accent);color:var(--pv-ink);border:2.5px solid var(--pv-solid);transition:opacity .3s,transform .2s}
+#pdfViewerModal #pdfBall.idle{opacity:.55;transform:scale(.86)}
+#pdfViewerModal #pdfBall.drag{cursor:grabbing;transform:scale(1.08);transition:none}
+#pdfViewerModal #pdfBall.snap{transition:left .22s cubic-bezier(.2,.9,.3,1),top .22s,opacity .3s,transform .2s}
+#pdfViewerModal #pdfBall .pb-dot{position:absolute;right:-4px;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--pv-gold);border:2px solid var(--pv-solid)}
+#pdfViewerModal #pdfBallScrim{position:absolute;inset:0;z-index:25;background:transparent;pointer-events:none}
+#pdfViewerModal #pdfBallScrim.on{pointer-events:auto}
+#pdfViewerModal .pb-tool{position:absolute;z-index:27;left:0;top:0;width:46px;height:46px;border-radius:50%;place-content:center;font-size:21px;border:2.5px solid var(--pv-line);
+  background:var(--pv-solid);color:var(--pv-text);opacity:0;transform:scale(.3);pointer-events:none;transition:transform .22s cubic-bezier(.2,1.3,.4,1),opacity .15s,left .22s,top .22s;cursor:pointer}
+#pdfViewerModal .pb-tool.show{opacity:1;transform:scale(1);pointer-events:auto}
+#pdfViewerModal .pb-tool.cur{background:var(--pv-accent);color:var(--pv-ink);border-color:var(--pv-accent)}
+#pdfViewerModal .pb-tool.cur::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2.5px solid var(--pv-text);opacity:.9}
+/* floating colour / size strip (the viewer's own palette, moved here while the bottom bar is hidden) */
+#pdfViewerModal #pdfBallPal{position:absolute;z-index:27;left:8px;width:min(380px,calc(100vw - 16px));flex-direction:column;gap:8px}
+#pdfViewerModal #pdfBallPal.show:not(.suspend){display:flex}
+#pdfViewerModal #pdfBallPal .pdf-palette,#pdfViewerModal #pdfBallPal .pdf-tray{position:static !important;width:100% !important;max-width:none;box-shadow:none !important;background:var(--pv-solid) !important;border:2px solid var(--pv-line) !important;border-radius:18px !important}
+#pdfViewerModal #pdfBallPal .pdf-palette.hidden,#pdfViewerModal #pdfBallPal .pdf-tray.hidden{display:none !important}
+/* menu rows */
+#pdfViewerModal .pb-sw{margin-left:auto;flex:none;min-width:44px;text-align:center;padding:3px 9px;border-radius:999px;font:700 11px/1.4 'DM Sans',system-ui,sans-serif;font-style:normal;border:2px solid var(--pv-line);color:var(--pv-text2)}
+#pdfViewerModal .pb-sw.on{background:var(--pv-accent);border-color:var(--pv-accent);color:var(--pv-ink)}
+
+/* Retro */
+html.rt #pdfViewerModal #pdfBall{background:var(--rt-or);color:#FFF7DE;border:2.5px solid var(--rt-line)}
+html.rt #pdfViewerModal #pdfBall .pb-dot{background:var(--rt-mu);border-color:var(--rt-line)}
+html.rt #pdfViewerModal .pb-tool{border:2.5px solid var(--rt-line);background:var(--rt-pa);color:var(--rt-line)}
+html.rt #pdfViewerModal .pb-tool:nth-of-type(7n+2){background:var(--rt-mu)}
+html.rt #pdfViewerModal .pb-tool:nth-of-type(7n+3){background:var(--rt-te);color:#FFF7DE}
+html.rt #pdfViewerModal .pb-tool:nth-of-type(7n+4){background:#7A8B3A;color:#FFF7DE}
+html.rt #pdfViewerModal .pb-tool:nth-of-type(7n+5){background:var(--rt-or);color:#FFF7DE}
+html.rt #pdfViewerModal .pb-tool:nth-of-type(7n+7){background:var(--rt-line);color:var(--rt-mu)}
+html.rt #pdfViewerModal .pb-tool.cur{border-color:var(--rt-line)}
+html.rt #pdfViewerModal .pb-tool.cur::after{border-color:var(--rt-line)}
+html.rt #pdfViewerModal #pdfBallPal .pdf-palette,html.rt #pdfViewerModal #pdfBallPal .pdf-tray{border:2.5px solid var(--rt-line) !important}
+html.rt.dark #pdfViewerModal #pdfBall{border-color:#FFF7DE;background:var(--rt-mu);color:var(--rt-line)}
+html.rt.dark #pdfViewerModal .pb-tool,html.rt.dark #pdfViewerModal #pdfBallPal .pdf-palette,html.rt.dark #pdfViewerModal #pdfBallPal .pdf-tray{border-color:#FFF7DE !important}
+html.rt.dark #pdfViewerModal .pb-tool.cur::after{border-color:#FFF7DE}
+/* Neo */
+html.neo #pdfViewerModal #pdfBall{background:#FFC928;color:#111;border:2.5px solid #111}
+html.neo #pdfViewerModal #pdfBall .pb-dot{background:#FF5C8A;border-color:#111}
+html.neo #pdfViewerModal .pb-tool{border:2.5px solid #111;background:#fff;color:#111}
+html.neo #pdfViewerModal .pb-tool:nth-of-type(7n+2){background:#FFC928}
+html.neo #pdfViewerModal .pb-tool:nth-of-type(7n+3){background:#FF5C8A}
+html.neo #pdfViewerModal .pb-tool:nth-of-type(7n+4){background:var(--nb-lime,#B8F25B)}
+html.neo #pdfViewerModal .pb-tool:nth-of-type(7n+5){background:var(--nb-purple,#7B6CF6);color:#fff}
+html.neo #pdfViewerModal .pb-tool:nth-of-type(7n+7){background:#111;color:#FFC928}
+html.neo #pdfViewerModal .pb-tool.cur{border-color:#111}
+html.neo #pdfViewerModal .pb-tool.cur::after{border-color:#111}
+html.neo #pdfViewerModal #pdfBallPal .pdf-palette,html.neo #pdfViewerModal #pdfBallPal .pdf-tray{border:2.5px solid #111 !important}
+html.neo.dark #pdfViewerModal #pdfBall,html.neo.dark #pdfViewerModal .pb-tool{border-color:#F4EFE1}
+html.neo.dark #pdfViewerModal .pb-tool.cur::after{border-color:#F4EFE1}
+html.neo.dark #pdfViewerModal #pdfBallPal .pdf-palette,html.neo.dark #pdfViewerModal #pdfBallPal .pdf-tray{border-color:#F4EFE1 !important}
+
+/* long-press quick row */
+#pdfViewerModal #pdfBallQuick{display:none;position:absolute;z-index:28;gap:8px;background:none !important;border:0 !important;box-shadow:none !important}
+#pdfViewerModal.pdf-has-ball:not(.pdf-focus) #pdfBallQuick.show{display:flex}
+#pdfViewerModal #pdfBallQuick .pq{width:40px;height:40px;border-radius:50%;display:grid;place-content:center;font-size:19px;border:2.5px solid var(--pv-line);background:var(--pv-solid);color:var(--pv-text);padding:0;cursor:pointer}
+#pdfViewerModal #pdfBallQuick .pq-c{border-color:var(--pv-line)}
+html.rt #pdfViewerModal #pdfBallQuick .pq{border-color:var(--rt-line);background:var(--rt-pa);color:var(--rt-line)}
+html.rt #pdfViewerModal #pdfBallQuick .pq-c{background-clip:padding-box}
+html.neo #pdfViewerModal #pdfBallQuick .pq{border-color:#111}
+html.rt.dark #pdfViewerModal #pdfBallQuick .pq,html.neo.dark #pdfViewerModal #pdfBallQuick .pq{border-color:#FFF7DE}
+
+/* ball size + idle fade (set from the menu) */
+#pdfViewerModal #pdfBall{transform:scale(var(--pb-sc,1))}
+#pdfViewerModal #pdfBall.idle{opacity:var(--pb-idle,.55);transform:scale(calc(var(--pb-sc,1) * .86))}
+#pdfViewerModal #pdfBall.drag{transform:scale(calc(var(--pb-sc,1) * 1.08))}
+
+/* landscape + bottom bar hidden: give the rail's column back so the PDF really goes full width */
+@media (orientation:landscape) and (max-height:560px){
+  #pdfViewerModal.pdf-nobar:not(.hidden){grid-template-columns:minmax(0,1fr)}
+}
+
+/* two-row palette (all themes): style + size on the first row, colours on the second, "more" at the end of the colours */
+#pdfViewerModal #pdfPalette.pdf-palette{flex-wrap:wrap !important;row-gap:8px !important;column-gap:6px !important;padding:10px 12px !important;overflow:visible !important}
+#pdfViewerModal #pdfPalette.pdf-palette::after{content:'';flex-basis:100%;order:2;height:0}
+#pdfViewerModal #pdfPalette.pdf-palette .pdf-modeseg{order:1}
+#pdfViewerModal #pdfPalette.pdf-palette .pdf-wbtn{order:1}
+#pdfViewerModal #pdfPalette.pdf-palette .pdf-wbtn:not(.pdf-wbtn ~ .pdf-wbtn){margin-left:auto}
+#pdfViewerModal #pdfPalette.pdf-palette .pdf-dot,#pdfViewerModal #pdfPalette.pdf-palette .pdf-more{order:3}
+
+@media not all and (orientation:landscape) and (max-height:560px){
+/* tools under the header: one segmented pill (Read / Highlight / Pen / Text / Note / Eraser), undo + redo on the right */
+#pdfViewerModal .pdf-tools{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--pv-solid)}
+#pdfViewerModal .pdf-toolgroup:not(.hist){flex:1 1 auto;display:flex;gap:2px;padding:4px;border-radius:14px;background:var(--pv-raise2,rgba(127,127,160,.16));min-width:0}
+#pdfViewerModal .pdf-toolgroup:not(.hist) .pdf-tool{flex:1 1 0;min-width:0;height:46px;border-radius:10px;flex-direction:column;justify-content:center;gap:2px;background:none;border:0;box-shadow:none;padding:0;font-size:9.5px}
+#pdfViewerModal .pdf-toolgroup:not(.hist) .pdf-tool i{font-size:16px}
+#pdfViewerModal .pdf-toolgroup:not(.hist) .pdf-tool.pdf-tool-on{background:var(--pv-accent,#5B57C9);color:#fff}
+#pdfViewerModal .pdf-toolgroup.hist{display:flex;gap:2px;flex:none}
+#pdfViewerModal .pdf-toolsep{width:1px;height:28px;background:var(--pv-line);opacity:.3;flex:none}
+html.neo #pdfViewerModal .pdf-toolgroup:not(.hist){border:0;box-shadow:none;background:#fff}
+html.neo #pdfViewerModal .pdf-toolgroup:not(.hist) .pdf-tool.pdf-tool-on{background:#FF5C8A;color:#111;border:2px solid #111}
+html.rt #pdfViewerModal .pdf-toolgroup:not(.hist){border:0;box-shadow:none;background:#FFF7DE}
+html.rt #pdfViewerModal .pdf-toolgroup:not(.hist) .pdf-tool.pdf-tool-on{background:#E4572E;color:#FFF7DE;border:2px solid var(--rt-line)}
+}
+

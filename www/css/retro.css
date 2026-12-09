@@ -1,0 +1,647 @@
+/* CMA Orbit "Retro" theme (70s): warm cream paper, tomato, mustard, teal. Ticket-stub cards, sunburst hero,
+   striped bars, offset ink shadows. Active with <html class="rd rt">. Colours, fonts and outlines only; layout is untouched.
+   Soft / Neo are untouched. */
+html.rt{
+  --bg:#F3E6C8; --surface:#FFF7DE; --surface-2:#EFDFB8; --surface-3:#E6D2A2;
+  --border:rgba(59,42,32,.28); --border-strong:#3B2A20;
+  --ink:#3B2A20; --navy:#3B2A20; --text:#3B2A20; --text-2:#6B5846; --text-3:#8A7660;
+  --lav:#E4572E; --blue:#2A7F7F; --blue-press:#216868; --blue-tint:#D5E3D6; --blue-ink:#216868;
+  --sun:#F2B134; --cyan:#F2B134; --warn:#F2B134; --warn-tint:#FBE3A6; --warn-ink:#7A4E00;
+  --ok:#5E7A2E; --ok-tint:#E1E9C4; --teal:#2A7F7F; --cyan-tint:#E1E9C4;
+  --danger:#C03A22; --danger-tint:#F6D3C6; --pink:#E4572E;
+  --r-sm:14px; --r-md:18px; --r-lg:24px; --r-xl:30px;
+  --shadow-1:3px 4px 0 #3B2A20;
+  --rt-or:#E4572E; --rt-mu:#F2B134; --rt-te:#2A7F7F; --rt-av:#7A8B3A; --rt-pa:#FFF7DE;
+  --rt-line:#3B2A20; --rt-sh:#3B2A20; --rt-dot:rgba(59,42,32,.09);
+  --rt-btn:#3B2A20; --rt-btn-tx:#F2B134;
+  font-family:'DM Sans',system-ui,sans-serif;
+}
+html.rt.dark{
+  --bg:#2A1E17; --surface:#3A2B21; --surface-2:#4A372B; --surface-3:#5A453A;
+  --border:rgba(243,230,200,.25); --border-strong:#F3E6C8;
+  --ink:#2A1E17; --navy:#2A1E17; --text:#F3E6C8; --text-2:#CDBB9C; --text-3:#A69276;
+  --lav:#E4572E; --blue:#F2B134; --blue-press:#E0A020; --blue-tint:#5A4630; --blue-ink:#F2B134;
+  --warn-tint:#5A4630; --warn-ink:#FFD27A; --ok:#A3BF5A; --ok-tint:#3C4326; --teal:#4FB3B3; --cyan-tint:#3C4326;
+  --danger:#FF9A80; --danger-tint:#5A3128;
+  --shadow-1:3px 4px 0 #120C08;
+  --rt-line:#F3E6C8; --rt-sh:#120C08; --rt-dot:rgba(243,230,200,.06);
+  --rt-btn:#F2B134; --rt-btn-tx:#2A1E17; --rt-pa:#3A2B21;
+}
+
+/* ---- paper background with halftone dots ---- */
+html.rt body,html.rt main#mainViewport{background:radial-gradient(var(--rt-dot) 1px,transparent 1.3px) 0 0/9px 9px,var(--bg) !important}
+
+/* ---- header: mono eyebrow, serif title, three retro stripes ---- */
+html.rt .orb-header{background:var(--bg);border-bottom:0}
+html.rt .orb-header .orb-eyebrow{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.16em;color:var(--text);font-size:11px;text-transform:uppercase}
+html.rt .orb-header .orb-title,html.rt h1{font-family:'Fraunces',Georgia,serif;font-weight:900;letter-spacing:-.01em;color:var(--text)}
+html.rt .orb-header .orb-title{font-size:20px}
+html.rt .orb-icon-btn{background:var(--rt-pa);border:2px solid var(--rt-line);border-radius:50%;box-shadow:2px 2px 0 var(--rt-sh)}
+html.rt .orb-level-pill{background:var(--rt-mu);border:2px solid var(--rt-line);border-radius:999px;box-shadow:2px 2px 0 var(--rt-sh);color:#3B2A20;font-weight:800}
+html.rt .orb-level-pill .orb-grp{background:var(--rt-or) !important;color:#FFF7DE !important;border:0;font-family:'Space Mono',monospace;font-weight:700;font-size:10.5px}
+
+/* ---- generic cards: ink outline + offset shadow ---- */
+html.rt :is(.rd-card,.orb-card,.orb-tile,.o2-themecard,.orb-pill-btn){background:var(--surface);border:2px solid var(--rt-line) !important;border-radius:22px;box-shadow:3px 4px 0 var(--rt-sh) !important}
+html.rt .rd-card{padding:16px}
+html.rt .rd-hd b,html.rt .rd-tx>b,html.rt .rd-card h3,html.rt .orb-card h3,html.rt .orb-card .orb-h{font-family:'Fraunces',Georgia,serif;font-weight:900}
+html.rt .rd-cap,html.rt .rd-hd em,html.rt .rd-tx em,html.rt .rd-paper em,html.rt .st-code,html.rt .orb-chip{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
+html.rt .rd-hd em,html.rt .rd-tx em,html.rt .rd-paper em,html.rt .orb-chip{background:var(--rt-pa);color:var(--text);border:2px solid var(--rt-line);border-radius:12px;padding:2px 9px}
+html.rt .st-code{background:var(--rt-pa) !important;color:var(--text) !important;border:2px solid var(--rt-line);border-radius:12px}
+html.rt .rd-ring{background:conic-gradient(var(--rt-or) calc(var(--p)*1%),rgba(59,42,32,.15) 0);border:2px solid var(--rt-line)}
+html.rt .rd-ring span{background:var(--rt-pa);font-family:'Space Mono',monospace;color:var(--text)}
+html.rt.dark .rd-ring span{background:var(--surface)}
+html.rt .rd-bar,html.rt .rd-hbar{height:12px;border-radius:6px;border:2px solid var(--rt-line);background:rgba(59,42,32,.1)}
+html.rt .rd-bar i{background:repeating-linear-gradient(135deg,var(--rt-or) 0 6px,var(--rt-mu) 6px 12px) !important}
+html.rt .rd-c i{border:2px solid var(--rt-line);border-radius:8px 8px 3px 3px;background:var(--rt-mu)}html.rt .rd-c i.has{background:var(--rt-mu)}html.rt .rd-c i.now{background:var(--rt-or)}
+html.rt .rd-c span{font-family:'Space Mono',monospace;font-size:10px;font-weight:700}
+
+/* ---- Home: sunburst countdown ---- */
+html.rt .rd-hero{position:relative;overflow:hidden;min-height:196px;background:var(--rt-te);color:#FFF7DE;border:2px solid var(--rt-line);border-radius:28px;padding:18px 20px 40px;justify-content:flex-start;gap:8px}
+html.rt .rd-hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at calc(100% - 55px) calc(100% + 6px),#FFF7DE 0 48px,var(--rt-line) 48px 50px,var(--rt-mu) 50px 86px,var(--rt-line) 86px 88px,var(--rt-or) 88px 123px,var(--rt-line) 123px 125px,transparent 125px)}
+html.rt .rd-hero>*{position:relative;z-index:1}
+html.rt .rd-hero .rd-cap{color:#FFF7DE;opacity:1;white-space:nowrap}
+html.rt .rd-hero .rd-fl{color:#FFF7DE;white-space:nowrap;font-family:'Space Mono',monospace;font-size:11px}
+html.rt .rd-hero .rd-end{flex-direction:column;align-items:flex-start;gap:0}
+html.rt .rd-hero h2{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:88px;line-height:.9;letter-spacing:-.02em;color:#FFF7DE}
+html.rt .rd-hero p,html.rt .rd-hero p span{color:#FFF7DE;font-size:13.5px}
+html.rt .rd-hero p span{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+html.rt .rd-hero .rd-hbar{position:absolute;left:20px;right:20px;bottom:16px;background:rgba(0,0,0,.25);border-color:var(--rt-line)}
+html.rt .rd-hero .rd-hbar i{height:100%;border-radius:0;background:repeating-linear-gradient(135deg,var(--rt-mu) 0 6px,var(--rt-or) 6px 12px)}
+html.rt.dark .rd-hero{border-color:#F3E6C8}
+
+/* ---- Home: ticket stubs (daily goal, next up) ---- */
+html.rt .rd-tk{display:block;filter:drop-shadow(2px 3px 0 var(--rt-sh));flex:none}
+html.rt .rd-tk>.rd-card{border:0 !important;box-shadow:none !important;border-radius:20px;padding:16px 18px;background-color:var(--rt-pa);
+  -webkit-mask:radial-gradient(circle 11px at 0 50%,transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,transparent 97%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 11px at 0 50%,transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,transparent 97%,#000) right/51% 100% no-repeat}
+html.rt.dark .rd-tk>.rd-card{background-color:var(--surface)}
+html.rt .rd-tk>.rd-goal{background-image:repeating-linear-gradient(to bottom,rgba(59,42,32,.45) 0 5px,transparent 5px 9px);background-position:right 76px top 12px;background-size:2px calc(100% - 24px);background-repeat:no-repeat;gap:14px}
+html.rt.dark .rd-tk>.rd-goal{background-image:repeating-linear-gradient(to bottom,rgba(243,230,200,.45) 0 5px,transparent 5px 9px)}
+html.rt .rd-goal .rd-ring{width:64px;height:64px}html.rt .rd-goal .rd-ring span{width:46px;height:46px;font-size:13px}
+html.rt .rd-plus{width:44px;height:44px;border-radius:50% !important;background:var(--rt-btn) !important;border:0 !important;color:var(--rt-btn-tx) !important;margin-left:14px}
+html.rt .rd-tk>.rd-paper{background-color:var(--rt-mu);position:relative;padding-right:82px;background-image:repeating-linear-gradient(to bottom,rgba(59,42,32,.45) 0 5px,transparent 5px 9px);background-position:right 76px top 12px;background-size:2px calc(100% - 24px);background-repeat:no-repeat;color:#3B2A20}
+html.rt .rd-paper .rd-tx strong{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:19px;line-height:1.1;color:#3B2A20}
+html.rt .rd-paper .rd-lh,html.rt .rd-paper #rdPaperPct{color:#3B2A20;font-family:'Space Mono',monospace;font-size:11px;font-weight:700}
+html.rt .rd-paper .rd-ava{display:none}
+html.rt .rd-paper::after{content:"";position:absolute;right:18px;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:2px solid var(--rt-line);background:var(--rt-te) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFF7DE' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center/20px no-repeat}
+html.rt .rd-paper em{background:var(--rt-pa);color:#3B2A20}
+html.rt .rd-paper .rd-bar{background:rgba(59,42,32,.12)}
+
+/* ---- Home: tool knobs ---- */
+html.rt .rd-tools .rd-cap{color:var(--text-2)}
+html.rt .rd-tg button{font-weight:800;color:var(--text)}
+html.rt .rd-tg .rd-ava{width:56px;height:56px;border-radius:50% !important;border:2px solid var(--rt-line) !important;box-shadow:2px 3px 0 var(--rt-sh);font-size:24px}
+html.rt .rd-ava.a1{background:var(--rt-te);color:#FFF7DE}html.rt .rd-ava.a2{background:var(--rt-or);color:#FFF7DE}html.rt .rd-ava.a3{background:var(--rt-mu);color:#3B2A20}html.rt .rd-ava.a4{background:var(--rt-av);color:#FFF7DE}
+html.rt .rd-date small{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:11px;color:var(--text-2)}
+
+/* ---- chips, tabs, segments ---- */
+html.rt .st-subj,html.rt #groupSelectorTabs,html.rt .st-seg{font-weight:800}
+html.rt #groupSelectorTabs{background:transparent;border:0;gap:8px;box-shadow:none}
+html.rt #groupSelectorTabs button,html.rt .st-seg button{border-radius:999px !important;border:2px solid var(--rt-line);background:var(--rt-pa);color:var(--text);font-weight:800;box-shadow:none}
+html.rt #groupSelectorTabs button.on,html.rt #groupSelectorTabs button[class*="active"],html.rt .st-seg button.on{background:var(--rt-btn) !important;color:var(--rt-btn-tx) !important;box-shadow:2px 2px 0 var(--rt-or)}
+html.rt .st-subj{border:2px solid var(--rt-line) !important;box-shadow:2px 3px 0 var(--rt-sh) !important;border-radius:20px;background:var(--surface)}
+html.rt .st-subj.on{background:var(--rt-te) !important;color:#FFF7DE !important;border-color:var(--rt-line) !important}
+html.rt .orb-study-hero{background:var(--rt-te) !important;color:#FFF7DE;border:2px solid var(--rt-line);border-radius:26px;box-shadow:3px 4px 0 var(--rt-sh)}
+html.rt .orb-study-hero *{color:inherit}
+
+/* ---- navigation: floating cream pill, orange active bubble ---- */
+html.rt .orb-nav{background:var(--rt-pa) !important;border-top:2px solid var(--rt-line) !important}
+html.rt.dark .orb-nav{background:var(--surface) !important}
+html.rt .orb-nav .nav-btn{color:var(--text) !important}
+html.rt .orb-nav .nav-btn .nav-label{color:var(--text-2)}
+html.rt .orb-nav .nav-btn.is-active{color:#FFF7DE !important}
+
+/* ---- buttons: chunky pills ---- */
+html.rt .fixed.inset-0 button[class*="py-2"],html.rt .fixed.inset-0 button[class*="py-3"],html.rt main button[class*="py-2"],html.rt main button[class*="py-3"]{border-radius:999px !important;font-weight:800}
+html.rt .bg-cma-600,html.rt .bg-cma-700,html.rt .bg-cma-500,html.rt .hover\:bg-cma-700:hover,html.rt .hover\:bg-cma-600:hover{background-color:var(--rt-btn) !important;color:var(--rt-btn-tx) !important;box-shadow:2px 3px 0 var(--rt-or)}
+html.rt .bg-cma-600.text-white,html.rt .bg-cma-700.text-white{color:var(--rt-btn-tx) !important}
+html.rt .bg-cma-600:is(div,span,i),html.rt .h-full.bg-cma-600{box-shadow:none;background:repeating-linear-gradient(135deg,var(--rt-or) 0 6px,var(--rt-mu) 6px 12px) !important}
+html.rt .fixed.inset-0 button[class*="bg-slate-100"],html.rt .fixed.inset-0 button[class*="bg-slate-200"],html.rt .fixed.inset-0 button[class*="bg-white"]{background:var(--rt-pa) !important;border:2px solid var(--rt-line) !important;color:var(--text) !important}
+html.rt .bg-cma-50,html.rt .bg-cma-100,html.rt .bg-cma-600\/15,html.rt .dark\:bg-cma-600\/15,html.rt .dark\:bg-cma-900\/60,html.rt .dark\:bg-cma-900\/30{background-color:var(--blue-tint) !important}
+html.rt .text-cma-600,html.rt .text-cma-700,html.rt .text-cma-800,html.rt .text-cma-500,html.rt .dark\:text-cma-400,html.rt .dark\:text-cma-300,html.rt .dark\:text-cma-200,html.rt .\!text-cma-600,html.rt .text-cma-300,html.rt .dark\:text-cma-700{color:var(--blue-ink) !important}
+html.rt .border-cma-100,html.rt .border-cma-200,html.rt .border-cma-300,html.rt .border-cma-500,html.rt .border-cma-600,html.rt .border-cma-700,html.rt .border-cma-800,html.rt .dark\:border-cma-700,html.rt .dark\:border-cma-800{border-color:var(--rt-line) !important}
+html.rt [class*="shadow-cma"]{box-shadow:none !important}
+html.rt [class*="from-cma"]{--tw-gradient-from:var(--rt-te) !important}html.rt [class*="to-cma"]{--tw-gradient-to:var(--rt-or) !important}
+html.rt .text-indigo-700,html.rt .text-indigo-300{color:var(--blue-ink) !important}html.rt .bg-indigo-100,html.rt .bg-indigo-500{background-color:var(--blue-tint) !important}
+html.rt .orb-bc-bar{background:var(--rt-mu) !important;border:2px solid var(--rt-line)}html.rt .orb-bc-bar.is-cur{background:var(--rt-or) !important}
+html.rt main .bg-white,html.rt main .bg-white\/80{background-color:var(--surface) !important}
+
+/* ---- modals, sheets, inputs ---- */
+html.rt .fixed.inset-0>div{background:var(--surface);color:var(--text);border:2px solid var(--rt-line);border-radius:28px;box-shadow:4px 5px 0 var(--rt-sh)}
+@media (max-width:639px){html.rt .fixed.inset-0[class*="items-end"]>div{border-radius:30px 30px 0 0 !important;border-bottom:0}}
+html.rt .fixed.inset-0>div h2,html.rt .fixed.inset-0>div h3{font-family:'Fraunces',Georgia,serif;font-weight:900}
+html.rt input:not([type=checkbox]):not([type=radio]),html.rt select,html.rt textarea{border:2px solid var(--rt-line) !important;background:var(--rt-pa) !important;color:var(--text);border-radius:14px !important}
+html.rt.dark input:not([type=checkbox]):not([type=radio]),html.rt.dark select,html.rt.dark textarea{background:var(--surface-2) !important}
+html.rt .o2-sheet{background:var(--surface);border:2px solid var(--rt-line);border-bottom:0;box-shadow:none}
+html.rt .rd-card.rd-top .rd-tx b{font-size:17px}
+
+/* ---- fixes: dark ticket, Practice cards ---- */
+html.rt.dark .rd-tk>.rd-paper{background-color:var(--rt-mu) !important}
+html.rt.dark .rd-paper .rd-tx strong,html.rt.dark .rd-paper .rd-lh,html.rt.dark .rd-paper #rdPaperPct{color:#3B2A20}
+html.rt.dark .rd-paper .rd-bar{border-color:#3B2A20}
+html.rt .rd-mock{background:var(--rt-or) !important;color:#FFF7DE;border-color:var(--rt-line) !important}
+html.rt .rd-mock h2,html.rt .rd-mock .rd-cap{color:#FFF7DE;font-family:'Fraunces',Georgia,serif;font-weight:900}
+html.rt .rd-mock .rd-cap{font-family:'Space Mono',monospace;font-weight:700}
+html.rt .rd-mock h2{font-size:22px}
+html.rt .rd-dark,html.rt .rd-home .rd-dark{background:var(--rt-btn) !important;color:var(--rt-btn-tx) !important;border:0 !important;border-radius:999px !important;box-shadow:2px 3px 0 #3B2A20}
+html.rt .rd-mock .rd-ava{background:#3B2A20;color:#F2B134;border:2px solid var(--rt-line);border-radius:50%}
+html.rt .rd-tile b{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:17px}
+html.rt .rd-grid2>.rd-tile:nth-child(1){background:var(--rt-te);color:#FFF7DE}
+html.rt .rd-grid2>.rd-tile:nth-child(3){background:var(--rt-mu);color:#3B2A20}
+html.rt .rd-grid2>.rd-tile:nth-child(4){background:var(--rt-av);color:#FFF7DE}
+html.rt .rd-grid2>.rd-tile:is(:nth-child(1),:nth-child(3),:nth-child(4)) :is(b,small){color:inherit}
+html.rt .rd-grid2>.rd-tile .rd-ava{background:#FFF7DE;color:#3B2A20;border:2px solid var(--rt-line);border-radius:50%}
+
+/* ---- full-screen panels (Library, Formula Vault, Notes, Mistake Book, Pomodoro, MCQ Bank...) ---- */
+html.rt .orb-sheet{background:radial-gradient(var(--rt-dot) 1px,transparent 1.3px) 0 0/9px 9px,var(--bg);border:2px solid var(--rt-line);border-bottom:0;box-shadow:none}
+html.rt .orb-sheet-head{background-color:var(--bg) !important;background-image:none !important;border-bottom:0;padding-bottom:34px !important;position:sticky;top:0;z-index:5}
+html.rt .orb-sheet-head::after{content:"";position:absolute;left:16px;right:16px;bottom:6px;height:14px;
+  background:linear-gradient(var(--rt-or),var(--rt-or)) 0 0/100% 4px no-repeat,linear-gradient(var(--rt-mu),var(--rt-mu)) 0 5px/100% 4px no-repeat,linear-gradient(var(--rt-te),var(--rt-te)) 0 10px/100% 4px no-repeat}
+html.rt .orb-sheet-head h3{font-family:'Fraunces',Georgia,serif !important;font-weight:900 !important;font-size:19px !important;color:var(--text) !important;letter-spacing:-.01em}
+html.rt .orb-sheet-head p{font-family:'Space Mono',monospace;font-size:10px !important;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2) !important}
+html.rt .orb-sec-ico{background:var(--rt-te) !important;color:#FFF7DE !important;border:2px solid var(--rt-line);border-radius:50% !important;box-shadow:2px 2px 0 var(--rt-sh)}
+html.rt .orb-sheet-head .btn:not(.btn-primary),html.rt .orb-sheet-head .btn-icon,html.rt .orb-sheet-head .orb-icon-btn{background:var(--rt-pa) !important;border:2px solid var(--rt-line) !important;border-radius:50% !important;box-shadow:2px 2px 0 var(--rt-sh);color:var(--text)}
+html.rt .btn.btn-primary,html.rt .btn-primary{background:var(--rt-btn) !important;color:var(--rt-btn-tx) !important;border:0 !important;border-radius:999px !important;box-shadow:2px 3px 0 var(--rt-or) !important;font-weight:800}
+html.rt .btn:not(.btn-primary):not(.btn-icon){border-radius:999px;border:2px solid var(--rt-line);background:var(--rt-pa);color:var(--text);font-weight:800;box-shadow:none}
+/* segmented tabs */
+html.rt .orb-seg{background:transparent !important;padding:0;gap:8px;box-shadow:none}
+html.rt .orb-seg button{border:2px solid var(--rt-line);background:var(--rt-pa);color:var(--text);font-weight:800;border-radius:999px !important;height:34px}
+html.rt .orb-seg button.on{background:var(--rt-btn) !important;color:var(--rt-btn-tx) !important;box-shadow:2px 2px 0 var(--rt-or)}
+/* search + filters inside panels */
+html.rt .orb-sheet [class*="bg-white"]:not(button){background:transparent !important}
+html.rt .orb-sheet [class*="border-b"],html.rt .orb-sheet [class*="border-t"]{border-color:var(--border) !important}
+/* Pomodoro dial */
+html.rt #pomodoroModal .orb-card,html.rt #pomodoroModal [class*="rounded-3xl"]{background:var(--surface) !important;border:2px solid var(--rt-line) !important;box-shadow:3px 4px 0 var(--rt-sh) !important;border-radius:26px}
+html.rt #pomodoroModal svg circle{stroke:var(--rt-or)}
+html.rt #pomodoroModal svg circle:first-child{stroke:rgba(59,42,32,.15)}
+html.rt #pomodoroModal [class*="font-mono"],html.rt #pomodoroModal [id*="Time"],html.rt #pomodoroModal [id*="Clock"]{font-family:'Space Mono',monospace;color:var(--text)}
+/* stat tiles / empty states in panels */
+html.rt .orb-sheet .orb-mini,html.rt .orb-sheet .orb-stat{background:var(--surface);border:2px solid var(--rt-line);border-radius:18px;box-shadow:2px 3px 0 var(--rt-sh)}
+html.rt .orb-label,html.rt .orb-sheet .orb-label{font-family:'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+html.rt .orb-pomo-dial{background:var(--surface) !important;border:2px solid var(--rt-line) !important;box-shadow:3px 4px 0 var(--rt-sh) !important;border-radius:28px}
+html.rt #pomoProgressCircle{stroke:var(--rt-or) !important;stroke-width:5}
+html.rt #pomoTimerDisplay{font-family:'Space Mono',monospace;font-weight:700;color:var(--text) !important;letter-spacing:-.04em}
+html.rt .orb-pomo-side{background:var(--rt-te) !important;color:#FFF7DE !important;border:2px solid var(--rt-line) !important;border-radius:50% !important;box-shadow:2px 3px 0 var(--rt-sh)}
+html.rt .orb-pomo-go,html.rt .orb-pomo-main,html.rt #pomoStartBtn{background:var(--rt-btn) !important;color:var(--rt-btn-tx) !important;border-radius:50% !important;box-shadow:3px 4px 0 var(--rt-or)}
+
+/* ---- classic-style panels (Formula Vault, MCQ Bank, Revision Planner, editors): same retro header ---- */
+html.rt :is(#formulaModal,#mcqBankModal,#revisionModal,#formulaPasteModal,#formulaReviseModal,#formulaEditModal,#mcqEditModal,#paperEditModal,#resEditModal,#addLectureModal)>div{background:radial-gradient(var(--rt-dot) 1px,transparent 1.3px) 0 0/9px 9px,var(--bg)}
+html.rt :is(#formulaModal,#mcqBankModal,#revisionModal,#formulaPasteModal,#formulaReviseModal,#formulaEditModal,#mcqEditModal,#paperEditModal,#resEditModal,#addLectureModal)>div>div:first-child{position:relative;background-color:var(--bg) !important;background-image:none !important;color:var(--text) !important;border-bottom:0 !important;padding-bottom:36px !important}
+html.rt :is(#formulaModal,#mcqBankModal,#revisionModal,#formulaPasteModal,#formulaReviseModal,#formulaEditModal,#mcqEditModal,#paperEditModal,#resEditModal,#addLectureModal)>div>div:first-child::after{content:"";position:absolute;left:16px;right:16px;bottom:6px;height:14px;
+  background:linear-gradient(var(--rt-or),var(--rt-or)) 0 0/100% 4px no-repeat,linear-gradient(var(--rt-mu),var(--rt-mu)) 0 5px/100% 4px no-repeat,linear-gradient(var(--rt-te),var(--rt-te)) 0 10px/100% 4px no-repeat}
+html.rt :is(#formulaModal,#mcqBankModal,#revisionModal,#formulaPasteModal,#formulaReviseModal,#formulaEditModal,#mcqEditModal,#paperEditModal,#resEditModal,#addLectureModal)>div>div:first-child h3{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:19px;color:var(--text) !important}
+html.rt :is(#formulaModal,#mcqBankModal,#revisionModal,#formulaPasteModal,#formulaReviseModal,#formulaEditModal,#mcqEditModal,#paperEditModal,#resEditModal,#addLectureModal)>div>div:first-child p{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2) !important}
+html.rt :is(#formulaModal,#revisionModal)>div>div:first-child [class*="rounded-2xl"]{background:var(--rt-te) !important;color:#FFF7DE !important;border:2px solid var(--rt-line);border-radius:50% !important;box-shadow:2px 2px 0 var(--rt-sh)}
+html.rt :is(#formulaModal,#mcqBankModal,#revisionModal)>div>div:first-child button{border-radius:999px !important;border:2px solid var(--rt-line);background:var(--rt-pa) !important;color:var(--text) !important;box-shadow:2px 2px 0 var(--rt-sh)}
+html.rt #formulaModal>div>div:first-child button[class*="bg-cmaorange"]{background:var(--rt-mu) !important}
+html.rt :is(#formulaModal,#mcqBankModal,#revisionModal)>div>div:first-child button i{color:inherit}
+
+/* ---- small round icon badges in dialogs ---- */
+html.rt .fixed.inset-0>div :is([class*="w-8"][class*="h-8"],[class*="w-9"][class*="h-9"],[class*="w-10"][class*="h-10"])[class*="rounded-"][class*="bg-"]:not(.nav-btn){border-radius:50% !important;border:2px solid var(--rt-line);box-shadow:2px 2px 0 var(--rt-sh)}
+html.rt .fixed.inset-0>div :is([class*="w-8"][class*="h-8"],[class*="w-9"][class*="h-9"],[class*="w-10"][class*="h-10"])[class*="bg-cma-100"]{background:var(--rt-te) !important;color:#FFF7DE !important}
+html.rt .fixed.inset-0>div :is([class*="w-8"][class*="h-8"],[class*="w-9"][class*="h-9"],[class*="w-10"][class*="h-10"])[class*="bg-rose-100"]{background:var(--rt-or) !important;color:#FFF7DE !important}
+html.rt .fixed.inset-0>div :is([class*="w-8"][class*="h-8"],[class*="w-9"][class*="h-9"],[class*="w-10"][class*="h-10"])[class*="bg-amber"]{background:var(--rt-mu) !important;color:#3B2A20 !important}
+
+
+/* group tabs / segmented controls keep the app's original bar layout (Retro only changes colours) */
+html.rt #groupSelectorTabs,html.rt .st-seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--surface-3);border:0}
+html.rt #groupSelectorTabs button,html.rt .st-seg button{border:0;background:transparent;height:40px;color:var(--text-2)}
+html.rt #groupSelectorTabs button.on,html.rt #groupSelectorTabs button[class*="active"],html.rt .st-seg button.on{background:var(--rt-btn) !important;color:var(--rt-btn-tx) !important;box-shadow:none}
+html.rt .orb-seg{background:var(--surface-3) !important;padding:4px;gap:4px;box-shadow:none}
+html.rt .orb-seg button{border:0;background:transparent;height:auto;color:var(--text-2)}
+html.rt .orb-seg button.on{box-shadow:none}
+
+/* =====================================================================
+   Retro "ticket" details: tri-colour strip under the header, ticket cards with punched
+   side notches + dashed stitching, ticket buttons. Decoration only: nothing moves.
+   ===================================================================== */
+html.rt .orb-header{position:relative}
+html.rt .orb-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;pointer-events:none;
+  background:linear-gradient(90deg,var(--rt-or) 0 33.34%,var(--rt-mu) 33.34% 66.67%,var(--rt-te) 66.67% 100%);border-top:2px solid var(--rt-line)}
+html.rt .orb-header{padding-bottom:7px}
+/* ticket cards: real round notch punched in each side (ring on the inner half only), dashed stitching inside */
+html.rt :is(.orb-continue,.orb-countdown,.o2-hero,.orb-study-hero){
+  --nb:var(--bg);--nl:var(--rt-line);--nr:11px;position:relative;overflow:visible !important;
+  outline:0}
+html.rt.dark :is(.orb-continue,.orb-countdown,.o2-hero,.orb-study-hero){outline-color:rgba(243,230,200,.26)}
+html.rt :is(.orb-continue,.orb-study-hero){outline-color:rgba(255,247,222,.4)}
+html.rt :is(.orb-continue,.orb-countdown,.o2-hero,.orb-study-hero)::before,
+html.rt :is(.orb-continue,.orb-countdown,.o2-hero,.orb-study-hero)::after{content:"";position:absolute;top:50%;width:calc(var(--nr) + 7px);height:calc(var(--nr) * 2);margin-top:calc(var(--nr) * -1);z-index:3;pointer-events:none;
+  background:radial-gradient(circle at var(--cx) 50%,var(--nb) 0 calc(var(--nr) - 2px),var(--nl) calc(var(--nr) - 2px) var(--nr),transparent var(--nr)),linear-gradient(var(--nb),var(--nb)) var(--bx) 0/7px 100% no-repeat;background-color:transparent;inset-inline:auto}
+html.rt :is(.orb-continue,.orb-countdown,.o2-hero,.orb-study-hero)::before{left:-3px;--cx:calc(3px);--bx:0}
+html.rt :is(.orb-continue,.orb-countdown,.o2-hero,.orb-study-hero)::after{right:-4px;--cx:calc(100% - 4px);--bx:100%}
+/* ticket buttons: squared ticket with side notches and dashed inner edge */
+html.rt :is(.o2-h-cta,.orb-continue .c-go){
+  --nb:var(--surface);--nl:var(--rt-line);--nr:6px;position:relative;overflow:visible;border-radius:12px !important;border:2px solid var(--rt-line) !important;
+  outline:1.5px dotted rgba(255,247,222,.5);outline-offset:-5px;letter-spacing:.02em}
+html.rt :is(.o2-h-cta,.orb-continue .c-go)::before,html.rt :is(.o2-h-cta,.orb-continue .c-go)::after{content:"";position:absolute;top:50%;width:calc(var(--nr) + 4px);height:calc(var(--nr) * 2);margin-top:calc(var(--nr) * -1);pointer-events:none;
+  background:radial-gradient(circle at var(--cx) 50%,var(--nb) 0 calc(var(--nr) - 1.5px),var(--nl) calc(var(--nr) - 1.5px) var(--nr),transparent var(--nr)),linear-gradient(var(--nb),var(--nb)) var(--bx) 0/4px 100% no-repeat}
+html.rt :is(.o2-h-cta,.orb-continue .c-go)::before{left:-4px;--cx:4px;--bx:0}
+html.rt :is(.o2-h-cta,.orb-continue .c-go)::after{right:-4px;--cx:calc(100% - 4px);--bx:100%}
+html.rt .orb-continue .c-go{--nb:var(--teal);color:var(--ink) !important;outline-color:rgba(59,42,32,.45)}
+html.rt .o2-h-cta{--nb:var(--bg)}
+html.rt.dark .o2-h-cta{color:#2A1E17}
+html.rt .orb-rings{display:none}
+
+/* ticket perforation: dashed lines along the top and bottom edge (clear of text and of the side notches) */
+html.rt :is(.orb-continue,.o2-hero){--st:rgba(59,42,32,.4);
+  background-image:
+    repeating-linear-gradient(90deg,var(--st) 0 7px,transparent 7px 12px),
+    repeating-linear-gradient(90deg,var(--st) 0 7px,transparent 7px 12px) !important;
+  background-repeat:no-repeat !important;
+  background-size:calc(100% - 52px) 2px,calc(100% - 52px) 2px !important;
+  background-position:26px 7px,26px calc(100% - 7px) !important}
+html.rt.dark :is(.orb-continue,.o2-hero){--st:rgba(243,230,200,.38)}
+html.rt .orb-continue{--st:rgba(255,247,222,.5)}
+
+/* ---- Retro design pass: one consistent "boarding pass" system ----
+   tri-colour band on top of every ticket, perforation at the bottom, notches on the sides,
+   serif numerals, mono labels, outlined chips. Colour/typography only: no sizes or positions change. */
+html.rt :is(.orb-continue,.o2-hero){
+  background-image:
+    linear-gradient(90deg,var(--b1) 0 33.34%,var(--b2) 33.34% 66.67%,var(--b3) 66.67% 100%),
+    linear-gradient(var(--rt-line),var(--rt-line)),
+    repeating-linear-gradient(90deg,var(--st) 0 7px,transparent 7px 12px) !important;
+  background-repeat:no-repeat !important;
+  background-size:100% 7px,100% 2px,calc(100% - 52px) 2px !important;
+  background-position:0 0,0 7px,26px calc(100% - 7px) !important}
+html.rt :is(.orb-continue,.o2-hero){--b1:var(--rt-or);--b2:var(--rt-mu);--b3:var(--rt-te)}
+html.rt .orb-continue{--b1:var(--rt-or);--b2:var(--rt-mu);--b3:var(--rt-pa)}
+/* numerals and titles: Fraunces, labels: Space Mono */
+html.rt :is(.o2-ring-c b,.o2-tile b,.orb-count-tile b,.o2-h-title){font-family:'Fraunces',Georgia,serif;font-weight:900;letter-spacing:-.01em}
+html.rt :is(.o2-tile small,.orb-count-tile small,.o2-ring-c small,.o2-date,.o2-streak,.orb-continue .c-eyebrow){font-family:'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+html.rt .o2-ring-c b{font-size:34px}
+/* chips and tiles get the ink outline (drawn inside, so nothing shifts) */
+html.rt .o2-tile{box-shadow:inset 0 0 0 2px var(--rt-line),2px 3px 0 var(--rt-sh)}
+html.rt .o2-streak,html.rt .o2-date{box-shadow:inset 0 0 0 2px var(--rt-line);border-radius:999px;padding-left:10px;padding-right:10px}
+/* progress ring: tomato arc on a mustard track, square ends like a gauge */
+html.rt .o2-ring-fg{stroke:var(--rt-or);stroke-linecap:butt}
+html.rt .o2-ring-bg{stroke:var(--rt-mu);opacity:.35}
+
+/* each theme shows its own logo (Soft keeps logo-mark.png, Neo uses logo-neo.png, Retro uses logo-retro.png) */
+html.rt .orb-mark img{content:url(../logo-retro.png)}
+html.rt .orb-mark{background:var(--rt-or) !important;border:0 !important;box-shadow:none !important}
+html.rt .orb-mark img{width:44px;height:44px;margin:0;flex:none;object-fit:contain}
+
+/* ---- Progress tab and other Tailwind-coloured bits: everything on the Retro palette ---- */
+html.rt .bg-slate-50,html.rt [class*="bg-slate-50/"]{background-color:var(--surface-2) !important}
+html.rt .border-slate-100,html.rt .border-slate-200{border-color:var(--border) !important}
+html.rt .text-slate-500,html.rt .text-slate-400,html.rt .dark\:text-slate-400{color:var(--text-2) !important}
+html.rt .text-slate-900,html.rt .text-slate-800,html.rt .text-slate-700{color:var(--text) !important}
+html.rt .bg-emerald-50{background-color:var(--ok-tint) !important}
+html.rt .bg-rose-50{background-color:var(--danger-tint) !important}
+html.rt :is(.bg-emerald-50,.bg-rose-50){border:2px solid var(--rt-line) !important;border-radius:16px !important;box-shadow:2px 3px 0 var(--rt-sh)}
+html.rt :is(.text-emerald-700,.text-emerald-600,.text-emerald-900,.text-emerald-300,.text-emerald-200){color:var(--ok) !important}
+html.rt :is(.text-rose-700,.text-rose-600,.text-rose-900,.text-rose-300,.text-rose-200){color:var(--danger) !important}
+html.rt .bg-emerald-50 ul,html.rt .bg-rose-50 ul{color:var(--text) !important}
+html.rt .bg-emerald-50 li,html.rt .bg-rose-50 li{color:var(--text-2) !important}
+html.rt :is(.text-cma-600,.text-cma-500,.text-cma-700){color:var(--rt-te) !important}
+html.rt.dark :is(.text-cma-600,.text-cma-500,.text-cma-700){color:var(--rt-mu) !important}
+html.rt .orb-card h3,html.rt .orb-sec-title h3{font-family:'Fraunces',Georgia,serif;font-weight:900;color:var(--text) !important}
+html.rt .text-green-600,html.rt .text-green-500,html.rt .text-emerald-500{color:var(--ok) !important}
+html.rt #profileLargeAvatar,html.rt #profileEditAvatar{background:var(--rt-or) !important;background-image:none !important;color:#FFF7DE !important;border:2px solid var(--rt-line);border-radius:18px !important;box-shadow:3px 3px 0 var(--rt-sh);font-family:'Fraunces',Georgia,serif;font-weight:900}
+
+/* ---- progress rings, tracks and soft buttons on the Retro palette ---- */
+html.rt #dailyGoalRingCircle{stroke:var(--rt-or) !important}
+html.rt svg circle[class*="text-slate-"]{color:rgba(242,177,52,.45) !important}
+html.rt.dark svg circle[class*="text-slate-"]{color:rgba(242,177,52,.28) !important}
+html.rt .orb-goal-ring-wrap{color:var(--text)}
+html.rt .orb-soft-btn{border:2px solid var(--rt-line) !important;background:var(--rt-pa) !important;color:var(--rt-te) !important;font-weight:800;border-radius:999px !important;box-shadow:2px 2px 0 var(--rt-sh)}
+html.rt.dark .orb-soft-btn{color:var(--rt-mu) !important}
+html.rt .orb-goal-ring-wrap span{font-family:'Fraunces',Georgia,serif}
+
+/* ---- popups: header always opaque + covers the notch strip even if --hdr-bg is not painted ---- */
+html.rt #formulaModal#formulaModal.fixed.inset-0>*::before,html.rt #mcqBankModal#mcqBankModal.fixed.inset-0>*::before,html.rt #revisionModal#revisionModal.fixed.inset-0>*::before,html.rt #formulaPasteModal#formulaPasteModal.fixed.inset-0>*::before,html.rt #formulaReviseModal#formulaReviseModal.fixed.inset-0>*::before,html.rt #formulaEditModal#formulaEditModal.fixed.inset-0>*::before,html.rt #mcqEditModal#mcqEditModal.fixed.inset-0>*::before,html.rt #paperEditModal#paperEditModal.fixed.inset-0>*::before,html.rt #resEditModal#resEditModal.fixed.inset-0>*::before,html.rt #addLectureModal#addLectureModal.fixed.inset-0>*::before{background:var(--bg) !important}
+html.rt #formulaModal#formulaModal.fixed.inset-0>*>:first-child,html.rt #mcqBankModal#mcqBankModal.fixed.inset-0>*>:first-child,html.rt #revisionModal#revisionModal.fixed.inset-0>*>:first-child,html.rt #formulaPasteModal#formulaPasteModal.fixed.inset-0>*>:first-child,html.rt #formulaReviseModal#formulaReviseModal.fixed.inset-0>*>:first-child,html.rt #formulaEditModal#formulaEditModal.fixed.inset-0>*>:first-child,html.rt #mcqEditModal#mcqEditModal.fixed.inset-0>*>:first-child,html.rt #paperEditModal#paperEditModal.fixed.inset-0>*>:first-child,html.rt #resEditModal#resEditModal.fixed.inset-0>*>:first-child,html.rt #addLectureModal#addLectureModal.fixed.inset-0>*>:first-child,html.rt .orb-sheet-head{box-shadow:0 -80px 0 var(--bg) !important}
+
+/* ---- Home cards: one identical frame (2px ink border all round + same hard shadow + same radius) ---- */
+html.rt :is(.o2-hero,.orb-continue,.orb-countdown,.orb-statrow){
+  border:2px solid var(--rt-line) !important;border-radius:26px !important;background-clip:padding-box !important;
+  box-shadow:3px 4px 0 var(--rt-sh) !important}
+html.rt.dark :is(.o2-hero,.orb-continue,.orb-countdown,.orb-statrow){border-color:rgba(243,230,200,.55) !important;box-shadow:3px 4px 0 rgba(0,0,0,.55) !important}
+html.rt .orb-continue{--b1:var(--rt-or);--b2:var(--rt-mu);--b3:#7A8B3A}
+html.rt :is(.o2-hero,.orb-continue,.orb-countdown,.orb-statrow){margin-bottom:14px}
+
+/* ---- ticket notches, v3: clean half-circle cut-outs centred on the outer border edge (nothing sticks out) ---- */
+html.rt :is(.orb-continue,.orb-countdown,.o2-hero,.orb-study-hero)::before,
+html.rt :is(.orb-continue,.orb-countdown,.o2-hero,.orb-study-hero)::after{
+  width:calc(var(--nr) + 1px) !important;
+  background:radial-gradient(circle at var(--cx) 50%,var(--nb) 0 calc(var(--nr) - 2px),var(--nl) calc(var(--nr) - 2px) var(--nr),transparent calc(var(--nr) + .5px)) !important}
+html.rt :is(.orb-continue,.orb-countdown,.o2-hero,.orb-study-hero)::before{left:-2px !important;--cx:0px}
+html.rt :is(.orb-continue,.orb-countdown,.o2-hero,.orb-study-hero)::after{right:-2px !important;--cx:100%}
+html.rt :is(.o2-h-cta,.orb-continue .c-go)::before,html.rt :is(.o2-h-cta,.orb-continue .c-go)::after{
+  width:calc(var(--nr) + 1px) !important;
+  background:radial-gradient(circle at var(--cx) 50%,var(--nb) 0 calc(var(--nr) - 1.5px),var(--nl) calc(var(--nr) - 1.5px) var(--nr),transparent calc(var(--nr) + .5px)) !important}
+html.rt :is(.o2-h-cta,.orb-continue .c-go)::before{left:-2px !important;--cx:0px}
+html.rt :is(.o2-h-cta,.orb-continue .c-go)::after{right:-2px !important;--cx:100%}
+/* right-hand notch also cuts through the 3px hard shadow, so both sides look the same */
+html.rt :is(.orb-continue,.orb-countdown,.o2-hero,.orb-study-hero)::after{
+  right:-5px !important;width:calc(var(--nr) + 4px) !important;--cx:calc(100% - 3px);
+  background:radial-gradient(circle at var(--cx) 50%,var(--nb) 0 calc(var(--nr) - 2px),var(--nl) calc(var(--nr) - 2px) var(--nr),transparent calc(var(--nr) + .5px)),linear-gradient(var(--nb),var(--nb)) 100% 0/3.5px 100% no-repeat !important}
+
+/* ---- tri-colour strips removed on tabs (header + ticket cards); ink line only ---- */
+html.rt .orb-header::after{background:linear-gradient(90deg,var(--rt-or) 0 33.34%,var(--rt-mu) 33.34% 66.67%,var(--rt-te) 66.67% 100%) !important;height:7px;border-top:2px solid var(--rt-line);border-bottom:2px solid var(--rt-line);border-radius:0}
+html.rt :is(.orb-continue,.o2-hero){background-size:0 0,0 0,calc(100% - 52px) 2px !important}
+
+/* exam countdown: label lines up with the "Dec 2026 Attempt" text (icon is 15px + 6px gap) */
+html.rt .orb-countdown #countdownLabelText{padding-left:0}
+
+/* subject accents drawn inline (Study tab rings/chips): purple -> retro tomato, even before a re-render */
+html.rt [stroke="#7C7BCB"]{stroke:var(--rt-or) !important}
+html.rt [style*="--ac:#7C7BCB" i]{--ac:var(--rt-or) !important;--act:#FFF7DE !important}
+
+/* splash is the same in every theme: tomato background + Retro logo */
+/* Retro: orange splash with the Retro logo (Soft / Neo keep the lavender splash with the Soft logo) */
+html.rt #splashScreen{background:#E4572E !important}
+html.rt #splashScreen .sp-logo img{content:url(../logo-retro.png) !important}
+html #splashScreen .sp-founder small,html #splashScreen .sp-founder span{color:#FFF7DE !important}
+
+/* ---- Home hero stat tiles: solid retro palette, same frame as everything else ---- */
+html.rt .o2-tile{border:2px solid var(--rt-line) !important;border-radius:18px !important;box-shadow:2px 3px 0 var(--rt-sh) !important}
+html.rt .o2-tile.o2-lav{background:var(--rt-mu) !important;color:var(--rt-line) !important}
+html.rt .o2-tile.o2-sun{background:var(--rt-te) !important;color:#FFF7DE !important}
+html.rt .o2-tile.o2-pink{background:var(--rt-or) !important;color:#FFF7DE !important}
+html.rt .o2-tile.o2-teal{background:#7A8B3A !important;color:#FFF7DE !important}
+html.rt .o2-tile.o2-lav :is(i,b,small){color:var(--rt-line) !important}
+html.rt .o2-tile:is(.o2-sun,.o2-pink,.o2-teal) :is(i,b,small){color:#FFF7DE !important}
+/* syllabus / pending progress bar track */
+html.rt #homeSyllabusBar{background:linear-gradient(135deg,var(--rt-or) 0 33%,var(--rt-mu) 33% 66%,var(--rt-te) 66%) !important}
+html.rt #homeSyllabusBar{background-color:var(--rt-or) !important}
+html.rt #homeSyllabusBar{border-radius:0}
+html.rt #homeSyllabusBar:not(:empty){}
+html.rt #homeSyllabusBar{box-shadow:none}
+html.rt :has(>#homeSyllabusBar){background:#E7D5A8 !important;border:1.5px solid var(--rt-line);border-radius:4px !important;height:9px !important}
+
+/* floating "Open PDFs" pill */
+
+/* ================= Planner tab + Pomodoro ================= */
+html.rt #weeklyDayPills{gap:6px}
+html.rt #weeklyDayPills button{background:var(--rt-pa) !important;color:var(--rt-line) !important;border:2px solid var(--rt-line);border-radius:14px !important;box-shadow:2px 3px 0 var(--rt-sh) !important;ring:0;font-family:'Space Mono',monospace}
+html.rt #weeklyDayPills button.bg-cma-100{background:var(--rt-mu) !important;color:var(--rt-line) !important;outline:0}
+html.rt #weeklyDayPills button.bg-cma-600{background:var(--rt-or) !important;color:#FFF7DE !important}
+html.rt #weeklyDayPills button span.bg-cmaorange{background:var(--rt-or) !important}
+html.rt #weeklyDayPills button.bg-cma-600 span.bg-white{background:#FFF7DE !important}
+html.rt #currentCalendarDate{color:var(--text-2,#6b5646) !important}
+/* empty state + task cards */
+html.rt #plannerTasksContainer>div:first-child.border-dashed,html.rt #plannerTasksContainer .border-dashed{background:var(--rt-pa) !important;border:2px dashed var(--rt-line) !important;border-radius:22px !important;color:var(--rt-line) !important}
+html.rt #plannerTasksContainer .border-dashed :is(p,i){color:var(--rt-line) !important}
+html.rt #plannerTasksContainer .border-dashed p:first-of-type{font-family:'Fraunces',serif;font-size:14px !important;font-weight:800}
+html.rt #plannerTasksContainer>div:not(:has(.border-dashed)){background:var(--rt-pa) !important;border:2px solid var(--rt-line) !important;border-radius:18px !important;box-shadow:2px 3px 0 var(--rt-sh) !important}
+/* deep work card */
+html.rt .orb-focus{background:var(--rt-line) !important;border:2px solid var(--rt-line) !important;border-radius:22px !important;box-shadow:3px 4px 0 var(--rt-sh) !important}
+html.rt .orb-focus .text-cyan-300{color:var(--rt-mu) !important;font-family:'Space Mono',monospace}
+html.rt .orb-focus h3{font-family:'Fraunces',serif;color:#FFF7DE !important}
+html.rt .orb-focus .f-ico{background:var(--rt-or) !important;color:#FFF7DE !important;border:2px solid #FFF7DE;border-radius:14px !important}
+html.rt .orb-focus .btn{background:var(--rt-mu) !important;color:var(--rt-line) !important;border:2px solid #FFF7DE !important;box-shadow:none !important;font-weight:800}
+/* revision roadmap rows */
+html.rt #plannerRevisionRoadmap>div:not(.text-center){background:#EFDFB4 !important;border:2px solid var(--rt-line);border-radius:16px !important}
+html.rt #plannerRevisionRoadmap .st-tag{background:var(--rt-mu) !important;color:var(--rt-line) !important;border:1.5px solid var(--rt-line);font-family:'Space Mono',monospace}
+html.rt #plannerRevisionRoadmap .st-pill{background:var(--rt-te) !important;color:#FFF7DE !important;border:2px solid var(--rt-line);box-shadow:2px 2px 0 var(--rt-sh) !important}
+/* pomodoro */
+html.rt .orb-pomo-play{background:var(--rt-or) !important;color:#FFF7DE !important;border:2px solid var(--rt-line) !important;box-shadow:3px 4px 0 var(--rt-sh) !important}
+html.rt .orb-pomo-side{background:var(--rt-mu) !important;color:var(--rt-line) !important;border:2px solid var(--rt-line) !important;box-shadow:2px 3px 0 var(--rt-sh) !important}
+html.rt #pomodoroModal .btn-secondary{background:var(--rt-pa) !important;color:var(--rt-line) !important;border:2px solid var(--rt-line) !important;box-shadow:2px 3px 0 var(--rt-sh) !important;font-weight:800}
+html.rt #pomoTimerDisplay{font-family:'Fraunces',serif !important;font-weight:900 !important}
+html.rt #pomoProgressCircle{stroke:var(--rt-or) !important}
+html.rt #pomodoroModal svg circle[class*="text-slate"]{stroke:#E7D5A8 !important}
+html.rt #pomoSubStatus,html.rt #pomoSessionsText{color:var(--text-2,#6b5646) !important}
+
+/* ================= Classic modals (MCQ importer & friends) ================= */
+html.rt [id$="Modal"] [class*="bg-gradient-to-"][class*="rounded-"]{background-image:none !important;background-color:var(--rt-or) !important;border:2px solid var(--rt-line);box-shadow:2px 3px 0 var(--rt-sh) !important;color:#FFF7DE !important}
+html.rt [id$="Modal"] label.font-semibold,html.rt [id$="Modal"] label.block{color:var(--rt-line) !important;font-family:'Space Mono',monospace;font-size:10.5px !important;letter-spacing:.06em;text-transform:uppercase}
+html.rt [id$="Modal"] label .font-normal{text-transform:none;letter-spacing:0;color:var(--text-2,#6b5646) !important;font-family:'DM Sans',sans-serif}
+html.rt [id$="Modal"] select{border:2px solid var(--rt-line) !important;border-radius:14px !important;background-color:var(--rt-pa) !important;color:var(--rt-line) !important;box-shadow:2px 3px 0 var(--rt-sh)}
+html.rt [id$="Modal"] input:not([type]),html.rt [id$="Modal"] input[type="text"],html.rt [id$="Modal"] textarea{box-shadow:2px 3px 0 var(--rt-sh)}
+html.rt #pdfMcqModal .bg-slate-200{background:#E7D5A8 !important;border:2px solid var(--rt-line);border-radius:16px !important}
+html.rt #pdfMcqModal .bg-slate-200 button{border-radius:12px !important;color:var(--rt-line) !important;font-weight:800}
+html.rt #pdfMcqModal .bg-slate-200 button.bg-white{background:var(--rt-line) !important;color:var(--rt-mu) !important;border:0 !important;box-shadow:none !important}
+html.rt #pdfMcqModal .bg-slate-100{background:#EFDFB4 !important;border-bottom:2px solid var(--rt-line) !important}
+html.rt #pdfMcqModal #parsedMcqCountLabel{font-family:'Fraunces',serif;font-size:13px}
+html.rt #pdfMcqModal .text-rose-500{color:var(--rt-or) !important}
+html.rt #pdfMcqModal .text-cma-600{color:var(--rt-te) !important}
+html.rt #pdfMcqModal #parsedMcqPreviewContainer i,html.rt [id$="Modal"] .text-indigo-300,html.rt [id$="Modal"] .text-violet-300,html.rt [id$="Modal"] [class*="text-cma-300"],html.rt [id$="Modal"] [class*="text-cma-400"]{color:var(--rt-mu) !important}
+html.rt #pdfMcqModal .border-t.border-slate-200,html.rt #pdfMcqModal .border-b.border-slate-200{border-color:var(--rt-line) !important;border-top-width:2px}
+html.rt #pdfMcqModal #saveMcqToBankBtn{background:var(--rt-or) !important;color:#FFF7DE !important;border:2px solid var(--rt-line) !important;box-shadow:3px 4px 0 var(--rt-sh) !important;border-radius:16px !important}
+html.rt #pdfMcqModal #saveMcqToBankBtn:disabled{background:#D9C79A !important;color:#8a7458 !important;box-shadow:none !important;opacity:1 !important}
+html.rt #pdfMcqModal button[onclick="closePdfMcqImportModal()"].px-4{border:2px solid var(--rt-line);box-shadow:2px 3px 0 var(--rt-sh);border-radius:16px !important}
+html.rt #pdfMcqModal #mcqPasteArea button{background:var(--rt-or) !important;color:#FFF7DE !important;border:2px solid var(--rt-line);box-shadow:2px 3px 0 var(--rt-sh)}
+
+/* PDF viewer is not restyled: undo the generic modal-card frame on its wrappers */
+html.rt #pdfViewerModal.fixed.inset-0>div{border:0 !important;border-radius:0 !important;box-shadow:none !important;background:transparent !important}
+
+/* sticky search/filter rows inside popups must be opaque so scrolled content never shows through */
+html.rt [id$="Modal"] .sticky:not(.orb-sheet-head){background-color:var(--bg) !important;background-image:none !important}
+html.rt [id$="Modal"] .sticky.top-0.z-10{z-index:20}
+html.rt [id$="Modal"] .sticky.top-0.z-10{padding-bottom:14px !important}
+
+/* ---- Formula Vault: chip rows never clip their hard shadows; dashboard tiles use the full retro set ---- */
+html.rt .o2-wrapchips,html.rt .o2-fvsubj{padding:3px 8px 9px 3px !important;margin:-3px -8px -9px -3px;overflow-x:auto;overflow-y:visible}
+html.rt .o2-fvsubj button.on,html.rt .o2-wrapchips button.on{box-shadow:2px 3px 0 var(--rt-or) !important}
+html.rt .o2-fvtiles .o2-tile{box-shadow:2px 3px 0 var(--rt-sh) !important}
+html.rt .o2-fvtiles .o2-tile:nth-child(1){background:var(--rt-mu) !important}
+html.rt .o2-fvtiles .o2-tile:nth-child(2){background:var(--rt-te) !important}
+html.rt .o2-fvtiles .o2-tile:nth-child(3){background:#7A8B3A !important}
+html.rt .o2-fvtiles .o2-tile:nth-child(4){background:var(--rt-or) !important}
+html.rt .o2-fvtiles .o2-tile:nth-child(5){background:#8A4B2E !important}
+html.rt .o2-fvtiles .o2-tile:nth-child(6){background:var(--rt-pa) !important}
+html.rt .o2-fvtiles .o2-tile:nth-child(1) :is(b,small){color:var(--rt-line) !important}
+html.rt .o2-fvtiles .o2-tile:is(:nth-child(2),:nth-child(3),:nth-child(4),:nth-child(5)) :is(b,small){color:#FFF7DE !important}
+html.rt .o2-fvtiles .o2-tile:nth-child(6) :is(b,small){color:var(--rt-line) !important}
+html.rt .o2-fvtiles .o2-tile.o2-on{outline:3px solid var(--rt-line);outline-offset:2px;border-color:var(--rt-line) !important}
+
+/* Formula Vault dashboard: compact when opened, so formulas keep the room */
+html.rt .o2-fvtiles{gap:6px}
+html.rt .o2-fvtiles .o2-tile{padding:5px 4px !important;border-radius:12px !important;display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:6px;min-height:0}
+html.rt .o2-fvtiles .o2-tile b{font-size:15px !important;line-height:1}
+html.rt .o2-fvtiles .o2-tile small{font-size:8.5px !important;letter-spacing:.04em;line-height:1}
+html.rt .o2-fvprog{margin-top:6px}
+
+/* ---- classic popups: segmented controls & full-width save buttons ---- */
+html.rt [id$="Modal"] .flex.p-1.bg-slate-100,html.rt [id$="Modal"] .flex.p-1.bg-slate-200{background:#E7D5A8 !important;border:2px solid var(--rt-line);border-radius:16px !important;gap:2px}
+html.rt [id$="Modal"] .flex.p-1.bg-slate-100>button,html.rt [id$="Modal"] .flex.p-1.bg-slate-200>button{flex:1;border-radius:12px !important;color:var(--rt-line) !important;font-weight:800;padding:7px 4px}
+html.rt #resEditModal #resType_youtube.bg-white,html.rt #resEditModal .flex.p-1>button.bg-white,html.rt #resEditModal .flex.p-1>button[class*="shadow"],html.rt #resEditModal .flex.p-1>button.on,html.rt #resEditModal .flex.p-1>button[aria-pressed="true"]{background:var(--rt-line) !important;color:var(--rt-mu) !important;border:0 !important;box-shadow:none !important}
+html.rt [id$="Modal"] button.w-full.bg-cma-600,html.rt [id$="Modal"] button.btn-block.btn-primary{background:var(--rt-or) !important;color:#FFF7DE !important;border:2px solid var(--rt-line) !important;border-radius:18px !important;box-shadow:3px 4px 0 var(--rt-sh) !important}
+html.rt [id$="Modal"] .text-slate-500{color:var(--text-2,#6b5646)}
+
+/* ---- popup footers (action bars): same colour as the area around/below them, ink top rule ---- */
+html.rt [id$="Modal"].fixed.inset-0>div>.border-t,html.rt [id$="Modal"].fixed.inset-0>div>div>.border-t:last-child{background-color:var(--bg) !important;background-image:none !important;border-top:2px solid var(--rt-line) !important}
+html.rt #formulaModal .border-t button.bg-cma-600{background:var(--rt-line) !important;color:var(--rt-mu) !important;border:2px solid var(--rt-line);box-shadow:3px 4px 0 var(--rt-or);border-radius:16px !important}
+html.rt #formulaModal .border-t button.bg-slate-100{background:var(--rt-pa) !important;color:var(--rt-line) !important;border:2px solid var(--rt-line);box-shadow:3px 4px 0 var(--rt-sh);border-radius:16px !important}
+html.rt #pdfMcqModal.fixed.inset-0>div>.border-t{background-color:var(--surface) !important}
+
+/* ---- selects: one ink chevron only, ink frame everywhere ---- */
+html.rt select.o2-sel,html.rt #examAttemptSelect{border:2px solid var(--rt-line) !important;border-radius:14px !important;background-color:var(--rt-pa) !important;color:var(--rt-line) !important;box-shadow:2px 3px 0 var(--rt-sh);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5l4 4 4-4' fill='none' stroke='%233B2A20' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;background-repeat:no-repeat !important;background-position:right 10px center !important}
+html.rt select:has(+ .pointer-events-none .ph-caret-down),html.rt #examAttemptSelect{background-image:none !important}
+html.rt .pointer-events-none .ph-caret-down{color:var(--rt-line) !important;font-size:13px}
+html.rt [onclick="openExamDateModal()"].rounded-lg{background:#EFDFB4 !important;border:2px solid var(--rt-line) !important;border-radius:14px !important;box-shadow:2px 3px 0 var(--rt-sh)}
+html.rt [onclick="openExamDateModal()"].rounded-lg span{color:var(--rt-line) !important}
+
+/* ================= Formula Vault v2 · retro ================= */
+html.rt #formulaModal .fv-fbtn{height:44px;border:2px solid var(--rt-line);background:var(--rt-mu) !important;color:var(--rt-line) !important;box-shadow:2px 3px 0 var(--rt-sh);border-radius:14px;font-family:'DM Sans',sans-serif}
+html.rt #formulaModal .fv-fbtn em{background:var(--rt-or);border:1.5px solid var(--rt-line)}
+html.rt #formulaModal .fv-searchrow input{height:44px}
+/* flatten the nested frames: subject band -> chapter label -> card */
+html.rt #formulaListContainer>div{border:0 !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;overflow:visible !important}
+html.rt #formulaListContainer>div>div:first-child{background:var(--rt-line) !important;border-radius:12px;padding:7px 12px !important;margin-bottom:6px;box-shadow:2px 3px 0 var(--rt-sh)}
+html.rt #formulaListContainer>div>div:first-child *{color:var(--rt-mu) !important}
+html.rt #formulaListContainer details{border:0 !important}
+html.rt #formulaListContainer details>summary{padding:8px 4px !important;font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.05em;font-size:10px !important}
+html.rt #formulaListContainer details>summary *{font-size:10px !important;color:var(--rt-line) !important}
+html.rt #formulaListContainer .fv-rows{padding:0 0 4px !important}
+html.rt #formulaListContainer .fv-rows>div{background:var(--rt-pa) !important;border:2px solid var(--rt-line) !important;border-radius:18px !important;box-shadow:2px 3px 0 var(--rt-sh) !important;padding:12px !important;margin-bottom:10px}
+html.rt #formulaListContainer h4{font-family:'Fraunces',serif;font-size:15px !important}
+html.rt #formulaListContainer .fv-act{border:2px solid var(--rt-line) !important;background:var(--rt-pa) !important;color:var(--rt-line) !important;border-radius:12px !important;height:30px;box-shadow:1.5px 2px 0 var(--rt-sh)}
+html.rt #formulaListContainer .fv-act-on{background:var(--rt-mu) !important}
+html.rt .o2-fx-acts button{border:2px solid var(--rt-line);background:var(--rt-pa) !important;color:var(--rt-line) !important;border-radius:11px !important;box-shadow:1.5px 2px 0 var(--rt-sh)}
+html.rt .o2-fx-acts button.on{background:var(--rt-line) !important;color:var(--rt-mu) !important}
+html.rt .o2-fx-acts .rev.on{background:var(--rt-te) !important;color:#FFF7DE !important}
+html.rt .o2-fx-row span{color:var(--rt-te) !important;font-family:'Space Mono',monospace}
+html.rt .o2-bd{border:1.5px solid var(--rt-line);background:var(--rt-mu) !important;color:var(--rt-line) !important;font-family:'Space Mono',monospace}
+html.rt .o2-bd.dif{background:var(--rt-or) !important;color:#FFF7DE !important}
+html.rt #formulaListContainer .fv-eq-box,html.rt #formulaListContainer pre,html.rt #formulaListContainer [class*="bg-cma-50"]:not(summary):not(:first-child){background:#EFDFB4 !important;border:2px solid var(--rt-line) !important;border-radius:14px !important;color:var(--rt-line) !important}
+html.rt #formulaListContainer .fv-rows p{color:var(--text-2,#5b4636) !important}
+html.rt #formulaListContainer .fv-unrev{background:var(--rt-mu) !important;color:var(--rt-line) !important;border:1.5px solid var(--rt-line);font-family:'Space Mono',monospace}
+
+/* ================= Formula Vault · second pass (revise / add / paste) ================= */
+/* Add + Paste: every field and preview wears the same ink frame */
+html.rt :is(#formulaEditModal,#formulaPasteModal) textarea,html.rt #fvPreview{border:2px solid var(--rt-line) !important;border-radius:14px !important;background:#EFDFB4 !important;color:var(--rt-line) !important;box-shadow:2px 3px 0 var(--rt-sh)}
+html.rt #fvPreview{box-shadow:none}
+html.rt .fv-seg{background:#E7D5A8 !important;border:2px solid var(--rt-line);border-radius:14px !important;padding:3px;gap:2px}
+html.rt .fv-seg button{border-radius:10px !important;color:var(--rt-line) !important;font-weight:800;border:0 !important;box-shadow:none !important}
+html.rt .fv-seg button.on,html.rt .fv-seg button[class*="active"],html.rt .fv-seg button[aria-pressed="true"]{background:var(--rt-line) !important;color:var(--rt-mu) !important}
+html.rt #formulaPasteModal button[onclick="fvParsePasted()"]{background:var(--rt-mu) !important;color:var(--rt-line) !important;border:2px solid var(--rt-line) !important;border-radius:16px !important;box-shadow:2px 3px 0 var(--rt-sh)}
+html.rt :is(#fvSaveBtn,#fvPasteSaveBtn){background:var(--rt-or) !important;color:#FFF7DE !important;border:2px solid var(--rt-line) !important;border-radius:18px !important;box-shadow:3px 4px 0 var(--rt-sh) !important}
+html.rt #fvPasteSaveBtn:disabled{background:#D9C79A !important;color:#8a7458 !important;box-shadow:none !important;opacity:1 !important}
+/* Revise flashcards */
+html.rt #formulaReviseModal .h-1\.5{height:12px !important;background:#E7D5A8 !important;border:2px solid var(--rt-line);border-radius:8px !important}
+html.rt #fvReviseBar{background:var(--rt-or) !important;background-image:none !important}
+html.rt #fvReviseCard{color:var(--rt-line)}
+html.rt #fvReviseCard span.rounded-full,html.rt #fvReviseCard [class*="rounded-full"]{background:var(--rt-pa) !important;color:var(--rt-line) !important;border:2px solid var(--rt-line);font-family:'Space Mono',monospace;font-size:10px !important;box-shadow:1.5px 2px 0 var(--rt-sh)}
+html.rt #fvReviseCard .border-dashed{border:2px dashed var(--rt-line) !important;background:var(--rt-pa) !important;border-radius:22px !important}
+html.rt #fvReviseCard .border-dashed *{color:var(--rt-line) !important}
+html.rt #fvReviseCard p{color:var(--text-2,#5b4636) !important}
+html.rt #fvReviseCard h4,html.rt #fvReviseCard h3{font-family:'Fraunces',serif}
+html.rt #fvReviseCard .fv-eq-box{background:#EFDFB4 !important;border:2px solid var(--rt-line) !important;border-radius:16px !important;box-shadow:2px 3px 0 var(--rt-sh)}
+html.rt .o2-rate{border:2px solid var(--rt-line) !important;border-radius:16px !important;box-shadow:2px 3px 0 var(--rt-sh);font-weight:800}
+html.rt .o2-rate.know{background:var(--rt-te) !important;color:#FFF7DE !important}
+html.rt .o2-rate.need{background:var(--rt-mu) !important;color:var(--rt-line) !important}
+html.rt .o2-rate.dif{background:var(--rt-or) !important;color:#FFF7DE !important}
+html.rt .o2-rate.skip{background:var(--rt-pa) !important;color:var(--rt-line) !important}
+html.rt #fvReviseActions button:not(.o2-rate){border:2px solid var(--rt-line);box-shadow:3px 4px 0 var(--rt-sh)}
+/* Vault: subject chips */
+html.rt .o2-fvsubj button{border:2px solid var(--rt-line) !important;background:var(--rt-pa) !important;color:var(--rt-line) !important}
+html.rt .o2-fvsubj button.on{background:var(--rt-line) !important;color:var(--rt-mu) !important}
+html.rt .o2-fvsubj button em,html.rt .o2-fvsubj button span{opacity:.7}
+
+/* calc panel labels keep the maths exactly as written (no capitals: r != R) */
+html.rt .fv-calc-panel label,html.rt .fv-calc-panel label.block{text-transform:none !important;letter-spacing:0 !important;font-family:inherit !important;font-size:inherit !important;color:inherit !important}
+html.rt .fv-calc-res{background:var(--rt-line) !important;color:#FFF7DE !important;border:2px solid var(--rt-line);border-radius:16px !important;box-shadow:2px 3px 0 var(--rt-or)}
+html.rt .fv-calc-res .fv-copyres{background:var(--rt-mu) !important;color:var(--rt-line) !important}
+
+/* full-screen popups: no card frame on the sides (the straight black lines beside the header) */
+html.rt #addBlockModal#addBlockModal.fixed.inset-0>div,html.rt #addLectureModal#addLectureModal.fixed.inset-0>div,html.rt #backupTextModal#backupTextModal.fixed.inset-0>div,html.rt #capacitorDocsModal#capacitorDocsModal.fixed.inset-0>div,html.rt #examReportModal#examReportModal.fixed.inset-0>div,html.rt #formulaEditModal#formulaEditModal.fixed.inset-0>div,html.rt #formulaModal#formulaModal.fixed.inset-0>div,html.rt #formulaPasteModal#formulaPasteModal.fixed.inset-0>div,html.rt #formulaReviseModal#formulaReviseModal.fixed.inset-0>div,html.rt #libraryModal#libraryModal.fixed.inset-0>div,html.rt #mcqBankModal#mcqBankModal.fixed.inset-0>div,html.rt #mcqEditModal#mcqEditModal.fixed.inset-0>div,html.rt #mistakeBookModal#mistakeBookModal.fixed.inset-0>div,html.rt #notesModal#notesModal.fixed.inset-0>div,html.rt #paperEditModal#paperEditModal.fixed.inset-0>div,html.rt #pdfMcqModal#pdfMcqModal.fixed.inset-0>div,html.rt #pomodoroModal#pomodoroModal.fixed.inset-0>div,html.rt #profileEditModal#profileEditModal.fixed.inset-0>div,html.rt #resEditModal#resEditModal.fixed.inset-0>div,html.rt #revisionModal#revisionModal.fixed.inset-0>div{border:0 !important;border-radius:0 !important;box-shadow:none !important}
+
+/* full-screen popups: card fills to the very bottom so no dotted strip shows under the footer */
+html.rt #addBlockModal#addBlockModal.fixed.inset-0>div,html.rt #addLectureModal#addLectureModal.fixed.inset-0>div,html.rt #backupTextModal#backupTextModal.fixed.inset-0>div,html.rt #capacitorDocsModal#capacitorDocsModal.fixed.inset-0>div,html.rt #examReportModal#examReportModal.fixed.inset-0>div,html.rt #formulaEditModal#formulaEditModal.fixed.inset-0>div,html.rt #formulaModal#formulaModal.fixed.inset-0>div,html.rt #formulaPasteModal#formulaPasteModal.fixed.inset-0>div,html.rt #formulaReviseModal#formulaReviseModal.fixed.inset-0>div,html.rt #libraryModal#libraryModal.fixed.inset-0>div,html.rt #mcqBankModal#mcqBankModal.fixed.inset-0>div,html.rt #mcqEditModal#mcqEditModal.fixed.inset-0>div,html.rt #mistakeBookModal#mistakeBookModal.fixed.inset-0>div,html.rt #notesModal#notesModal.fixed.inset-0>div,html.rt #paperEditModal#paperEditModal.fixed.inset-0>div,html.rt #pdfMcqModal#pdfMcqModal.fixed.inset-0>div,html.rt #pomodoroModal#pomodoroModal.fixed.inset-0>div,html.rt #profileEditModal#profileEditModal.fixed.inset-0>div,html.rt #resEditModal#resEditModal.fixed.inset-0>div,html.rt #revisionModal#revisionModal.fixed.inset-0>div{max-height:none !important;height:100% !important}
+
+/* the safe-area spacer under the footer was transparent, so the dotted page showed through: fill it like the footer */
+html.rt #formulaModal#formulaModal.fixed.inset-0>div::after{background:var(--bg) !important}
+
+/* Open PDFs pill: same sticker look as the Home cards (paper, ink outline, hard shadow, tomato count) */
+html.rt #wsResume{background:var(--rt-pa) !important;color:var(--rt-line) !important;border:2px solid var(--rt-line) !important;border-radius:18px !important;height:42px;right:14px;box-shadow:3px 4px 0 var(--rt-sh) !important;font-family:'DM Sans',sans-serif;font-weight:700}
+html.rt #wsResume i{color:var(--rt-or) !important}
+html.rt #wsResume b{background:var(--rt-or) !important;color:#FFF7DE !important;border:2px solid var(--rt-line) !important;box-shadow:none !important}
+html.rt.dark #wsResume{background:var(--rt-line) !important;color:#FFF7DE !important;border-color:var(--rt-pa) !important}
+html.rt.dark #wsResume i{color:var(--rt-mu) !important}
+
+/* chapter filter chips: neat 2x2 grid (no swipe, no ragged wrap), room for outline + shadow, clear of the card above */
+html.rt #chapterFilterBar.st-chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 6px 8px 2px;overflow:visible}
+html.rt #chapterFilterBar .st-chip{width:100%;justify-content:center;box-sizing:border-box}
+
+/* colour sweep: leftovers that were still blue-grey / lavender */
+html.rt .orb-continue .c-sub{color:rgba(255,247,222,.85) !important}
+html.rt #levelModal [id^="scopeBtn_"]{border-color:var(--rt-line) !important}
+html.rt #examReportModal #reportFeedback{color:var(--rt-line) !important;opacity:.8}
+html.rt #mockExamModal i.rounded-sm.bg-slate-200,html.rt #mockExamModal i.rounded-sm[class*="bg-slate"]{background-color:var(--rt-line) !important;opacity:.25}
+html.rt #capacitorDocsModal .bg-slate-900{background:var(--rt-line) !important;color:var(--rt-mu) !important}
+html.rt #tab-profile button[onclick="changeAvatarInitials()"]{color:var(--rt-line) !important;border:2px solid var(--rt-line) !important;background:var(--rt-pa) !important}
+
+/* ---- PDF viewer chrome in Retro (header, tools, desk, badges). The PDF page itself is untouched. ---- */
+html.rt #pdfViewerModal#pdfViewerModal{
+  --pv-desk:#EFDFB8; --pv-solid:#FFF7DE; --pv-raise:#F3E6C8; --pv-raise2:#E6D2A2;
+  --pv-line:rgba(59,42,32,.2); --pv-text:#3B2A20; --pv-text2:#6B5846; --pv-text3:#8A7660;
+  --pv-accent:#E4572E; --pv-ink:#FFF7DE; --pv-soft:rgba(228,87,46,.15);
+  --pv-gold:#F2B134; --pv-danger:#C03A22; --pv-danger-soft:rgba(192,58,34,.14);
+  --pv-glass:rgba(255,247,222,.94);
+  --pv-page-sh:0 0 0 2px #3B2A20,3px 4px 0 2px rgba(59,42,32,.55);
+  font-family:'DM Sans',sans-serif}
+html.rt.dark #pdfViewerModal#pdfViewerModal{
+  --pv-desk:#2A1E17; --pv-solid:#3B2A20; --pv-raise:#4A372B; --pv-raise2:#5A4637;
+  --pv-line:rgba(255,247,222,.16); --pv-text:#FFF7DE; --pv-text2:#D9C8A6; --pv-text3:#A8957A;
+  --pv-accent:#F2B134; --pv-ink:#3B2A20; --pv-soft:rgba(242,177,52,.2);
+  --pv-gold:#E4572E; --pv-danger:#FF8A6B; --pv-danger-soft:rgba(255,138,107,.18);
+  --pv-glass:rgba(59,42,32,.94);
+  --pv-page-sh:0 0 0 2px #FFF7DE,3px 4px 0 2px rgba(0,0,0,.45)}
+html.rt #pdfViewerModal .pdf-head{border-bottom:2px solid var(--rt-line)}
+html.rt #pdfViewerModal .pdf-bottom{border-top:2px solid var(--rt-line)}
+html.rt.dark #pdfViewerModal .pdf-head,html.rt.dark #pdfViewerModal .pdf-bottom{border-color:#FFF7DE}
+html.rt #pdfViewerModal .pdf-title{font-family:'Fraunces',serif;font-weight:700}
+html.rt #pdfViewerModal .pdf-sub{font-family:'Space Mono',monospace;font-size:11px}
+html.rt #pdfViewerModal #wsTabCount,html.rt #pdfViewerModal .ws-tabmgr b{background:var(--rt-or) !important;color:#FFF7DE !important;border:2px solid var(--rt-line)}
+html.rt #pdfViewerModal .pdf-menu{border:2px solid var(--rt-line);box-shadow:3px 4px 0 var(--rt-sh)}
+
+/* ---- Level & Group popup: Group Status block ---- */
+html.rt #levelModal .mt-4.pt-3.border-t{background:transparent !important;border:0 !important;border-top:2px dashed var(--rt-line) !important;border-radius:0 !important;padding:16px 0 0 !important;margin-top:18px !important;box-shadow:none !important}
+html.rt #levelModal .mt-4.pt-3.border-t h4{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--rt-line) !important;margin-bottom:6px}
+html.rt #levelModal .mt-4.pt-3.border-t>p{color:#6B5846 !important;font-size:12px !important;line-height:1.45;margin-bottom:10px !important}
+html.rt #levelModal #completedGroupsBox>div{padding:8px 0 !important;min-height:46px}
+html.rt #levelModal #completedGroupsBox>div+div{border-top:1px solid rgba(59,42,32,.14)}
+html.rt #levelModal #completedGroupsBox button{border:2px solid var(--rt-line) !important;border-radius:999px !important;padding:7px 14px !important;font-size:12px !important;font-weight:700;box-shadow:2px 3px 0 var(--rt-sh)}
+html.rt #levelModal #completedGroupsBox button.bg-emerald-600{background:var(--rt-av,#7A8B3A) !important;color:#FFF7DE !important}
+html.rt #levelModal #completedGroupsBox .text-emerald-600{color:#5E7A2E !important;font-weight:700}
+html.rt #levelModal #completedGroupsBox label{padding-top:12px !important;font-size:13px !important;color:var(--rt-line) !important}
+html.rt #levelModal #completedGroupsBox input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:2px solid var(--rt-line);border-radius:7px;background:var(--rt-pa);display:inline-grid;place-content:center;flex:none;margin:0}
+html.rt #levelModal #completedGroupsBox input[type=checkbox]:checked{background:var(--rt-or)}
+html.rt #levelModal #completedGroupsBox input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid #FFF7DE;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+/* "Papers 5 - 12" tags were pale mustard on sand: low contrast */
+html.rt #levelModal [class*="text-amber"],html.rt #levelModal [class*="text-yellow"],html.rt #levelModal [class*="text-cma-"]{color:#216868 !important}
+
+/* PDF ⋮ menu is a direct child of the modal, so the "transparent card" reset above hit it: give it back a solid paper panel */
+html.rt #pdfViewerModal.fixed.inset-0>#pdfMenu{background:var(--pv-solid) !important;border:2px solid var(--rt-line) !important;border-radius:20px !important;box-shadow:3px 4px 0 var(--rt-sh) !important}
+html.rt #pdfViewerModal.fixed.inset-0>#pdfMenuBackdrop{background:rgba(59,42,32,.35) !important}
+html.rt #pdfViewerModal.fixed.inset-0>.pdf-bottom{background:var(--pv-solid) !important}
+html.rt #pdfViewerModal.fixed.inset-0>#wsSheet{background:rgba(59,42,32,.5) !important}
+html.rt #pdfViewerModal.fixed.inset-0>#wsSheet.ws-typing{background:rgba(59,42,32,.3) !important}
+html.rt #pdfViewerModal.fixed.inset-0>#pdfTextSheet{background:rgba(59,42,32,.45) !important}
+
+/* ---- PDF ⋮ menu: Retro redesign (sticker panel, coloured icon tiles, ink segmented controls) ---- */
+html.rt #pdfViewerModal #pdfMenu{width:296px;padding:10px 10px 12px !important;border-radius:22px !important}
+html.rt #pdfViewerModal .pdf-menu-lbl{display:flex;align-items:center;gap:8px;margin:14px 6px 8px;font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.16em;color:var(--rt-line)}
+html.rt #pdfViewerModal .pdf-menu-lbl::after{content:"";flex:1;height:0;border-top:2px dashed rgba(59,42,32,.28)}
+html.rt #pdfViewerModal .pdf-menu-lbl:first-child{margin-top:4px}
+html.rt #pdfViewerModal .pdf-menu-item{min-height:56px;border-radius:16px;border:2px solid transparent;padding:7px 8px;font-family:'DM Sans',sans-serif}
+html.rt #pdfViewerModal .pdf-menu-item:active{background:var(--pv-raise);border-color:var(--rt-line)}
+html.rt #pdfViewerModal .pdf-menu-item b{font-weight:800;font-size:14px;color:var(--rt-line)}
+html.rt #pdfViewerModal .pdf-menu-item>i{width:38px;height:38px;border-radius:13px;border:2px solid var(--rt-line);box-shadow:2px 3px 0 var(--rt-sh);background:var(--rt-or);color:#FFF7DE;font-size:18px}
+html.rt #pdfViewerModal .pdf-menu-item:nth-of-type(4n+2)>i{background:var(--rt-mu);color:var(--rt-line)}
+html.rt #pdfViewerModal .pdf-menu-item:nth-of-type(4n+3)>i{background:var(--rt-te)}
+html.rt #pdfViewerModal .pdf-menu-item:nth-of-type(4n+4)>i{background:#7A8B3A}
+html.rt #pdfViewerModal .pdf-menu-item[data-ws="closepdf"]>i{background:#C03A22;color:#FFF7DE}
+html.rt #pdfViewerModal .pdf-modeseg{padding:4px;gap:4px;border-radius:16px;border:2px solid var(--rt-line);background:var(--pv-raise)}
+html.rt #pdfViewerModal .pdf-modeseg button{border-radius:12px;font-weight:700;color:var(--rt-line);box-shadow:none}
+html.rt #pdfViewerModal .pdf-modeseg button.on{background:var(--rt-line) !important;color:var(--rt-mu) !important;box-shadow:none}
+html.rt.dark #pdfViewerModal .pdf-modeseg button.on{background:var(--rt-mu) !important;color:var(--rt-line) !important}
+
+/* selects that already have their own caret icon: kill the built-in lavender chevron everywhere (it was winning on specificity -> double arrow) */
+html.rt #mainViewport #examAttemptSelect,html.rt #mainViewport select:has(+ .pointer-events-none .ph-caret-down),html.rt [id$="Modal"] select:has(+ .pointer-events-none .ph-caret-down){background-image:none !important}
+html.rt select:has(+ .pointer-events-none .ph-caret-down):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5),html.rt select#examAttemptSelect#examAttemptSelect#examAttemptSelect#examAttemptSelect{background-image:none !important}
+
+/* Study Hub hero: same ink border, hard shadow and ticket notches as the other Retro cards */
+html.rt .st-hero{--nb:var(--bg);--nl:var(--rt-line);--nr:11px;border:2px solid var(--rt-line);border-radius:26px;box-shadow:3px 4px 0 var(--rt-sh);overflow:visible}
+html.rt .st-hero>svg{display:none}
+html.rt .st-hero::before,html.rt .st-hero::after{content:"";position:absolute;top:50%;height:calc(var(--nr) * 2);margin-top:calc(var(--nr) * -1);z-index:3;pointer-events:none;
+  width:calc(var(--nr) + 1px);background:radial-gradient(circle at var(--cx) 50%,var(--nb) 0 calc(var(--nr) - 2px),var(--nl) calc(var(--nr) - 2px) var(--nr),transparent calc(var(--nr) + .5px))}
+html.rt .st-hero::before{left:-2px;--cx:0px}
+html.rt .st-hero::after{right:-5px;width:calc(var(--nr) + 4px);--cx:calc(100% - 3px)}
